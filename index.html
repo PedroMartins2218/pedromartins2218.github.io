@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teste</title>
+
+  <style>
+    :root{
+      --bg: #8B008B;      /* darkmagenta */
+      --btn: violet;
+      --txt: #fff;
+    }
+
+    /* Centraliza tudo na tela */
+    body{
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      font-family: 'Franklin Gothic Medium','Arial Narrow', Arial, sans-serif;
+    }
+
+    /* Painel onde tudo acontece */
+    .painel{
+      position: relative;             /* <- necessário p/ o botão absoluto ficar dentro */
+      width: min(700px, 90vw);
+      height: min(700px, 90vh);
+      background: var(--bg);
+      border-radius: 20px;
+      text-align: center;
+      padding: 50px 24px 24px;
+      box-sizing: border-box;
+      color: var(--txt);
+      overflow: hidden;               /* evita o botão escapar visualmente */
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+
+    .painel img{
+      width: 240px;
+      max-width: 60%;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    h1,h2,h3,h4,h5{ margin: 8px 0; }
+
+    /* Botões */
+    .btn{
+      height: 40px;
+      padding: 0 18px;
+      background: var(--btn);
+      border: 2px solid #fff;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform .08s ease;
+      user-select: none;
+    }
+    .btn:active{ transform: scale(.97); }
+
+    /* Botão SIM (estático) */
+    #sim{ margin-right: 12px; }
+
+    /* Botão NÃO (fujão) */
+    #nao{
+      position: absolute;
+      left: calc(50% + 80px);  /* posição inicial ao lado do “SIM” */
+      top: calc(100% - 80px);
+    }
+
+    /* Área dos botões (para layout inicial) */
+    .acoes{
+      margin-top: 18px;
+      position: relative;
+      height: 60px; /* reserva espaço p/ não sobrepor textos */
+    }
+
+    /* Acessibilidade pequena */
+    a.btn-link{ text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="painel" id="painel">
+    <img src="https://i.pinimg.com/originals/cd/fe/92/cdfe92753e98a53f269e13ec7eaa5c75.gif" alt="Baby Yoda animado">
+    <h1>Infelizmente sou um daqueles caras que dá um jeito de te ver em meio à correria do dia a dia...</h1>
+    <h2>(o mínimo de tempo que seja...)</h2>
+    <h3>Será que a princesa Moana me daria a honra de levá-la até sua humilde residência após o treino de judô?</h3>
+    <h4>(convenhamos: voltar sozinha às 22h de uma terça chuvosa é perigoso demais para uma linda princesa...)</h4>
+    <h5>Se você topar, claro 😄</h5>
+
+    <div class="acoes">
+      <a class="btn-link" href="https://www.youtube.com/watch?v=CFkHVrlywu4&list=RDCFkHVrlywu4&start_radio=1" target="_blank" rel="noopener">
+        <button id="sim" class="btn">sim! 😆</button>
+      </a>
+
+      <button id="nao" class="btn" onmouseenter="fuja()">não! 😢</button>
+    </div>
+  </div>
+
+  <script>
+    function fuja(){
+      const painel   = document.getElementById('painel');
+      const botaoNao = document.getElementById('nao');
+
+      // limites internos do painel
+      const pw = painel.clientWidth;
+      const ph = painel.clientHeight;
+
+      const bw = botaoNao.offsetWidth;
+      const bh = botaoNao.offsetHeight;
+
+      // margem de segurança das bordas
+      const pad = 10;
+
+      // área útil (o botão não pode sair)
+      const maxX = pw - bw - pad;
+      const maxY = ph - bh - pad;
+
+      // sorteia novas coordenadas
+      const x = Math.floor(Math.random() * (maxX - pad) + pad);
+      const y = Math.floor(Math.random() * (maxY - pad) + pad);
+
+      botaoNao.style.left = x + 'px';
+      botaoNao.style.top  = y + 'px';
+    }
+  </script>
+</body>
+</html>
